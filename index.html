@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Matriks</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 { color: #222; }
+    .container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    table input {
+        width: 50px;
+        padding: 5px;
+        text-align: center;
+    }
+    table {
+        margin: 10px auto;
+        border-collapse: collapse;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+<body>
+
+<h1>Kalkulator Matriks Online</h1>
+
+<div class="container">
+    <div>
+        <h3>Matriks A (2x2)</h3>
+        <table>
+            <tr>
+                <td><input id="a11" type="number"></td>
+                <td><input id="a12" type="number"></td>
+            </tr>
+            <tr>
+                <td><input id="a21" type="number"></td>
+                <td><input id="a22" type="number"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div>
+        <h3>Matriks B (2x2)</h3>
+        <table>
+            <tr>
+                <td><input id="b11" type="number"></td>
+                <td><input id="b12" type="number"></td>
+            </tr>
+            <tr>
+                <td><input id="b21" type="number"></td>
+                <td><input id="b22" type="number"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<button onclick="operation('add')">A + B</button>
+<button onclick="operation('sub')">A - B</button>
+<button onclick="operation('mul')">A × B</button>
+
+<div id="result"></div>
+
+<script>
+function operation(type) {
+    let A = [
+        [parseFloat(a11.value) || 0, parseFloat(a12.value) || 0],
+        [parseFloat(a21.value) || 0, parseFloat(a22.value) || 0]
+    ];
+
+    let B = [
+        [parseFloat(b11.value) || 0, parseFloat(b12.value) || 0],
+        [parseFloat(b21.value) || 0, parseFloat(b22.value) || 0]
+    ];
+
+    let R = [[0,0],[0,0]];
+
+    if (type === "add") {
+        for (let i=0;i<2;i++) for (let j=0;j<2;j++)
+            R[i][j] = A[i][j] + B[i][j];
+    }
+
+    if (type === "sub") {
+        for (let i=0;i<2;i++) for (let j=0;j<2;j++)
+            R[i][j] = A[i][j] - B[i][j];
+    }
+
+    if (type === "mul") {
+        R[0][0] = A[0][0]*B[0][0] + A[0][1]*B[1][0];
+        R[0][1] = A[0][0]*B[0][1] + A[0][1]*B[1][1];
+        R[1][0] = A[1][0]*B[0][0] + A[1][1]*B[1][0];
+        R[1][1] = A[1][0]*B[0][1] + A[1][1]*B[1][1];
+    }
+
+    document.getElementById("result").innerText =
+        `Hasil:\n[ ${R[0][0]}   ${R[0][1]} ]\n[ ${R[1][0]}   ${R[1][1]} ]`;
+}
+</script>
+
+</body>
+</html>
